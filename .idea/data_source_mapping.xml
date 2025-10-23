@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/dataBase/EstructuraDB.java" value="00cc2ef1-5167-44d8-9fd0-e32e657793fe" />
+    <file url="file://$PROJECT_DIR$/src/main/java/repositories/InsertarClientesDB.java" value="00cc2ef1-5167-44d8-9fd0-e32e657793fe" />
+    <file url="file://$PROJECT_DIR$/src/main/java/repositories/InsertarCochesDB.java" value="00cc2ef1-5167-44d8-9fd0-e32e657793fe" />
+    <file url="file://$PROJECT_DIR$/src/main/java/repositories/InsertarVentasDB.java" value="00cc2ef1-5167-44d8-9fd0-e32e657793fe" />
+  </component>
+</project>
