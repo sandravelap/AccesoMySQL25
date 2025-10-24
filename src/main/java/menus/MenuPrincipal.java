@@ -25,6 +25,7 @@ public class MenuPrincipal {
             System.out.println("1. Leer coches desde csv.");
             System.out.println("2. Leer clientes desde csv");
             System.out.println("3. Leer ventas desde csv");
+            System.out.println("4. Insertar nueva venta");
             System.out.println("0. Salir");
             opcion = this.pideOpcion();
             this.procesaOpcion(opcion);
@@ -49,6 +50,10 @@ public class MenuPrincipal {
             case "3" -> {
                 Path p = pedirRuta("Introduce la ruta del archivo csv:");
                 println(ventasServices.insertarVentaService(p));
+            }
+            case "4" -> {
+                MenuVenta menuVenta = new MenuVenta();
+                menuVenta.muestraMenu();
             }
             default -> System.out.println("Opción incorrecta");
         }

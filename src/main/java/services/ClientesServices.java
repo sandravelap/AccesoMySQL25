@@ -1,9 +1,8 @@
 package services;
 
 import models.Cliente;
-import models.Coche;
-import repositories.InsertarClientesDB;
-import repositories.InsertarCochesDB;
+import repositories.*;
+
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,6 +14,7 @@ public class ClientesServices {
         StringBuilder respuestaCliente = new StringBuilder();
         Cliente clienteAux;
         InsertarClientesDB insertarClientesDB = new InsertarClientesDB();
+
         if (Files.isReadable(pathCsv)) {
             try {
                 List<String> clientesCsv = Files.readAllLines(pathCsv);
@@ -37,6 +37,13 @@ public class ClientesServices {
         }else{
             respuestaCliente.append("Error de lectura del archivo csv. ");
         }
+        return respuestaCliente;
+    }
+
+    public static Integer clienteByName(String nombre){
+        SelectClientes selectClientes = new SelectClientes();
+        Integer respuestaCliente = selectClientes.clienteByName(nombre);
+
         return respuestaCliente;
     }
 }
