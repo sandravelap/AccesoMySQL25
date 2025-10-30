@@ -1,7 +1,7 @@
 package repositories;
 
 import dataBase.ConexionBD;
-import models.Venta;
+import DAOs.Venta;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

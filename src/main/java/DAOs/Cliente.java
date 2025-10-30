@@ -1,4 +1,4 @@
-package models;
+package DAOs;
 
 public class Cliente {
     private Integer idCliente;

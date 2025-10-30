@@ -1,13 +1,16 @@
 package menus;
 
+import DTOs.VentaDTO;
 import services.ClientesServices;
 import services.CochesServices;
 import services.VentasServices;
 
 import java.nio.file.Path;
+import java.util.Objects;
 import java.util.Scanner;
 
 import static java.lang.IO.println;
+import static libs.Leer.pedirDouble;
 import static libs.UserData.pedirRuta;
 import static libs.Leer.pedirCadena;
 
@@ -17,16 +20,17 @@ public class MenuVenta {
     private CochesServices cochesServices = new CochesServices();
     private ClientesServices clientesServices = new ClientesServices();
     private VentasServices ventasServices = new VentasServices();
+    private VentaDTO ventaDTO = new VentaDTO();
 
     public void muestraMenu() {
         String opcion;
         do {
-            System.out.println("Introduce los datos del cliente o 0 para salir:");
-            System.out.println("1. Introduce el nombre del cliente.");
-            System.out.println("2. Introduce el modelo del coche vendido.");
-            System.out.println("3. Introduce el precio final del coche.");
-            System.out.println("4. Hacer la inserción.");
-            System.out.println("0. Salir");
+            println("Introduce los datos del cliente o 0 para salir:");
+            println("1. Introduce el nombre del cliente.");
+            println("2. Introduce el modelo del coche vendido.");
+            println("3. Introduce el precio final del coche.");
+            println("4. Verificar datos y guardar la venta en BD.");
+            println("0. Salir");
             opcion = this.pideOpcion();
             this.procesaOpcion(opcion);
         } while (!salir);
@@ -43,20 +47,38 @@ public class MenuVenta {
                 String nombreCliente = pedirCadena ("Introduce el nombre: ");
                 Integer idCliente = clientesServices.clienteByName(nombreCliente);
                 if ( idCliente== 0) {
-                    System.out.println("El nombre del cliente no existe");
+                    println("El nombre del cliente no existe");
                 }else{
-                    System.out.println("Cliente ok con id: " + idCliente);
+                    println("Cliente ok con id: " + idCliente);
+                    ventaDTO.setIdCliente(idCliente);
                 };
             }
             case "2" -> {
-                Path p = pedirRuta("Introduce la ruta del archivo csv:");
-                println(clientesServices.insertarClienteService(p));
+                String modeloCoche = pedirCadena("Introduce el modelo del coche:");
+                Integer idCoche = cochesServices.cocheByModel(modeloCoche);
+                if (idCoche == 0) {
+                    println("El modelo coche no existe");
+                }else{
+                    println("Coche ok con id: " + idCoche);
+                    ventaDTO.setIdCoche(idCoche);
+                }
             }
             case "3" -> {
-                Path p = pedirRuta("Introduce la ruta del archivo csv:");
-                println(ventasServices.insertarVentaService(p));
+                Double precio = pedirDouble("Introduce el precio final del coche:");
+                ventaDTO.setPrecio(precio);
             }
-            default -> System.out.println("Opción incorrecta");
+            case "4" ->{
+                println("Se va a insertar una venta con los datos:");
+                println("\t Identificador del coche: "+ventaDTO.getIdCoche());
+                println("\t Identificador del cliente: "+ventaDTO.getIdCliente());
+                println("\t Precio final del coche: "+ventaDTO.getPrecio());
+                if (Objects.equals(pedirCadena("Escribe OK para confirmar la venta. "), "OK")){
+
+                }else{
+                    println("Venta no insertada.");
+                }
+            }
+            default -> println("Opción incorrecta");
         }
     }
 }

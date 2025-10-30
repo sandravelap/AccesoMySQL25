@@ -1,4 +1,4 @@
-package models;
+package DAOs;
 
 public class Coche {
     private Integer idCoche;

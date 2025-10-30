@@ -16,7 +16,6 @@ public class ConexionBD {
         Connection conexion = null;
         try {
             conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
-            println("Conexión OK");
         } catch (SQLException e) {
             println("Conexión mal");
         }

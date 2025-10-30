@@ -1,4 +1,4 @@
-package models;
+package DAOs;
 
 import java.sql.Date;
 

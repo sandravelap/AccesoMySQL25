@@ -1,7 +1,7 @@
 package repositories;
 
 import dataBase.ConexionBD;
-import models.Coche;
+import DAOs.Coche;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

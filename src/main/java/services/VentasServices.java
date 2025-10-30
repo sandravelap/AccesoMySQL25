@@ -1,7 +1,6 @@
 package services;
 
-import models.Venta;
-import repositories.InsertarCochesDB;
+import DAOs.Venta;
 import repositories.InsertarVentasDB;
 
 import java.io.IOException;
@@ -38,6 +37,12 @@ public class VentasServices {
         }else{
             respuestaCliente.append("Error de lectura del archivo csv. ");
         }
+        return respuestaCliente;
+    }
+    public static StringBuilder insertarNuevaVenta(Venta venta){
+        StringBuilder respuestaCliente = new StringBuilder();
+        InsertarVentasDB insertarVentasDB = new InsertarVentasDB();
+
         return respuestaCliente;
     }
 }

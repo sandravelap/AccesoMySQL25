@@ -1,7 +1,8 @@
 package services;
 
-import models.Coche;
+import DAOs.Coche;
 import repositories.InsertarCochesDB;
+import repositories.SelectCoches;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -39,5 +40,11 @@ public class CochesServices {
             respuestaCliente.append("Error de lectura del archivo csv. ");
         }
         return respuestaCliente;
+    }
+    public static Integer cocheByModel(String modeloCoche){
+        Integer idCoche=0;
+        SelectCoches selectCoches = new SelectCoches();
+        idCoche = selectCoches.cocheByModel(modeloCoche);
+        return idCoche;
     }
 }

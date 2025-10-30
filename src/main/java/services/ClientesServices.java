@@ -1,6 +1,6 @@
 package services;
 
-import models.Cliente;
+import DAOs.Cliente;
 import repositories.*;
 
 
